@@ -964,15 +964,16 @@
         window.onclick = (e) => { if (e.target === document.getElementById('detailModal')) closeModal(); };
 
 window.onload = () => {
-    // Check if the data was loaded by the helper script
-    if (typeof externalCSVData !== 'undefined') {
-        processData(externalCSVData);
-        console.log("Data loaded via helper script.");
-    } else {
-        alert("Data file not found. Please run the 'Launch_Dashboard.bat' file.");
-    }
+    // This will work on GitHub because GitHub is a web server
+    fetch('data.csv')
+        .then(response => response.text())
+        .then(csvText => {
+            processData(csvText);
+        })
+        .catch(err => console.error("Error loading data:", err));
 };
 
     </script>
 </body>
+
 </html>
